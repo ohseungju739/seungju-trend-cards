@@ -1,0 +1,11 @@
+[
+  {
+    "date": "2026-12-03",
+    "category": "work",
+    "topic": "업무",
+    "title": "긴 보고서 3분 요약",
+    "tools": ["ChatGPT"],
+    "tip": "ChatGPT에 보고서 파일을 올려 핵심 3줄·숫자표·할 일·애매한 부분을 쪽수와 함께 정리받기",
+    "sources": ["https://help.openai.com/en/articles/8555545-file-uploads", "https://chatgpt.com/pricing"]
+  }
+]
