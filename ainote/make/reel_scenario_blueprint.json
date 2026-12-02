@@ -1,0 +1,495 @@
+{
+ "name": "승주의 트렌드노트 - AI꿀팁 릴스 (Claude 내용 → 영상 → 인스타)",
+ "metadata": {
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "autoCommitTriggerLast": true,
+   "sequential": false,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": false,
+   "freshVariables": false
+  }
+ },
+ "interface": {
+  "input": [
+   {
+    "name": "date",
+    "type": "text",
+    "required": true,
+    "help": "게시 날짜 YYYY-MM-DD (KST)"
+   },
+   {
+    "name": "topic",
+    "type": "text",
+    "required": true,
+    "help": "주제 배지 문구 (예: 업무, 학교·공부, 자격증, 취미·일상). 이모지 금지"
+   },
+   {
+    "name": "headline",
+    "type": "text",
+    "required": false,
+    "help": "기록용 제목"
+   },
+   {
+    "name": "scenes",
+    "type": "array",
+    "required": true,
+    "help": "장면 5개(순서대로). image_prompt=글자 없는 이미지 프롬프트(영어), title=큰 제목, body=카드 문구",
+    "spec": {
+     "type": "collection",
+     "spec": [
+      {
+       "name": "image_prompt",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "required": true
+      },
+      {
+       "name": "body",
+       "type": "text",
+       "required": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "caption",
+    "type": "text",
+    "required": true,
+    "multiline": true,
+    "help": "인스타 캡션(해시태그 포함)"
+   },
+   {
+    "name": "dry_run",
+    "type": "boolean",
+    "required": false,
+    "help": "true면 영상만 만들고 인스타에 올리지 않음"
+   }
+  ],
+  "output": []
+ },
+ "flow": [
+  {
+   "id": 1,
+   "module": "builtin:BasicFeeder",
+   "version": 1,
+   "mapper": {
+    "array": "{{var.input.scenes}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "module": "openai-gpt-3:GenerateImage",
+   "version": 1,
+   "parameters": {
+    "__IMTCONN__": 12330413
+   },
+   "mapper": {
+    "n": 1,
+    "size": "1024x1536",
+    "model": "gpt-image-2.6-sunburst",
+    "prompt": "{{1.image_prompt}}",
+    "output_format": "jpeg"
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0
+    },
+    "restore": {
+     "expect": {
+      "model": {
+       "mode": "chose",
+       "label": "gpt-image-2.6-sunburst (system)"
+      },
+      "output_format": {
+       "mode": "chose",
+       "label": "JPEG"
+      }
+     },
+     "parameters": {
+      "__IMTCONN__": {
+       "label": "아수푸니's OpenAI connection"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 3,
+   "module": "cloudinary:MakeApiCall",
+   "version": 1,
+   "parameters": {
+    "__IMTCONN__": 12466446
+   },
+   "mapper": {
+    "url": "/image/upload",
+    "method": "POST",
+    "headers": [
+     {
+      "key": "Content-Type",
+      "value": "application/x-www-form-urlencoded"
+     }
+    ],
+    "body": "file=data%3Aimage%2Fjpeg%3Bbase64%2C{{encodeURL(base64(2.data[1].fileData))}}&public_id=ainote_{{var.input.date}}_raw{{1.__IMTINDEX__}}&overwrite=true"
+   },
+   "metadata": {
+    "designer": {
+     "x": 600,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 4,
+   "module": "util:ComposeTransformer",
+   "version": 1,
+   "mapper": {
+    "value": "https://res.cloudinary.com/jbtloeam/image/upload/c_fill,w_1080,h_1920/l_text:NotoSansKR-ExtraBold.ttf_40:%EC%8A%B9%EC%A3%BC%EC%9D%98%20%ED%8A%B8%EB%A0%8C%EB%93%9C%EB%85%B8%ED%8A%B8,co_white,b_rgb:1E2A5A,bo_18px_solid_rgb:1E2A5A/fl_layer_apply,g_north_west,x_60,y_70/l_text:NotoSansKR-ExtraBold.ttf_40:{{replace(replace(encodeURL(var.input.topic); \"%2C\"; \"%252C\"); \"%2F\"; \"%252F\")}},co_rgb:1E2A5A,b_rgb:FFD84D,bo_18px_solid_rgb:FFD84D/fl_layer_apply,g_north_east,x_60,y_70/l_text:NotoSansKR-ExtraBold.ttf_84_center_stroke:{{replace(replace(encodeURL(1.title); \"%2C\"; \"%252C\"); \"%2F\"; \"%252F\")}},co_rgb:1E2A5A,bo_10px_solid_white,w_900,c_fit/fl_layer_apply,g_north,y_220/l_text:NotoSansKR-ExtraBold.ttf_50_line_spacing_18:{{replace(replace(encodeURL(1.body); \"%2C\"; \"%252C\"); \"%2F\"; \"%252F\")}},co_rgb:222222,b_rgb:FFFDF5,bo_40px_solid_rgb:FFFDF5,w_860,c_fit/fl_layer_apply,g_south,y_300/e_zoompan:du_4;fps_30;to_(zoom_1.06)/c_scale,w_1080,h_1920/{{3.body.public_id}}.mp4"
+   },
+   "metadata": {
+    "designer": {
+     "x": 900,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 5,
+   "module": "cloudinary:MakeApiCall",
+   "version": 1,
+   "parameters": {
+    "__IMTCONN__": 12466446
+   },
+   "mapper": {
+    "url": "/video/upload",
+    "method": "POST",
+    "headers": [
+     {
+      "key": "Content-Type",
+      "value": "application/x-www-form-urlencoded"
+     }
+    ],
+    "body": "file={{encodeURL(4.value)}}&public_id=ainote_{{var.input.date}}_s{{1.__IMTINDEX__}}&overwrite=true"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1200,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 6,
+   "module": "util:TextAggregator",
+   "version": 1,
+   "parameters": {
+    "feeder": 1,
+    "rowSeparator": "other",
+    "otherRowSeparator": ","
+   },
+   "mapper": {
+    "value": "{{5.body.public_id}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1500,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 7,
+   "module": "util:ComposeTransformer",
+   "version": 1,
+   "mapper": {
+    "value": "https://res.cloudinary.com/jbtloeam/video/upload/e_fade:400/e_fade:-400/fl_splice,l_video:{{join(slice(split(6.text; \",\"); 1); \"/e_fade:400/e_fade:-400/fl_layer_apply/fl_splice,l_video:\")}}/e_fade:400/e_fade:-400/fl_layer_apply/l_audio:ainote_bgm_01/du_{{length(split(6.text; \",\")) * 4}}/e_fade:-1500/fl_layer_apply,so_0/vc_h264,ac_aac,q_auto/{{first(split(6.text; \",\"))}}.mp4"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1800,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 8,
+   "module": "cloudinary:MakeApiCall",
+   "version": 1,
+   "parameters": {
+    "__IMTCONN__": 12466446
+   },
+   "mapper": {
+    "url": "/video/upload",
+    "method": "POST",
+    "headers": [
+     {
+      "key": "Content-Type",
+      "value": "application/x-www-form-urlencoded"
+     }
+    ],
+    "body": "file={{encodeURL(7.value)}}&public_id=ainote_{{var.input.date}}_reel&overwrite=true&invalidate=true"
+   },
+   "metadata": {
+    "designer": {
+     "x": 2100,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 9,
+   "module": "datastore:AddRecord",
+   "version": 1,
+   "parameters": {
+    "datastore": 216590
+   },
+   "mapper": {
+    "key": "{{var.input.date}}",
+    "overwrite": true,
+    "data": {
+     "step": "video_ready",
+     "status": 1,
+     "body": "{{8.body.secure_url}}",
+     "at": "{{now}}"
+    }
+   },
+   "metadata": {
+    "designer": {
+     "x": 2400,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 10,
+   "module": "builtin:BasicRouter",
+   "version": 1,
+   "mapper": null,
+   "metadata": {
+    "designer": {
+     "x": 2700,
+     "y": 0
+    }
+   },
+   "routes": [
+    {
+     "flow": [
+      {
+       "id": 11,
+       "module": "util:FunctionSleep",
+       "version": 1,
+       "mapper": {
+        "duration": 20
+       },
+       "metadata": {
+        "designer": {
+         "x": 3000,
+         "y": -150
+        }
+       },
+       "filter": {
+        "name": "실제 게시 (dry_run 아님)",
+        "conditions": [
+         [
+          {
+           "a": "{{var.input.dry_run}}",
+           "o": "boolean:notequal",
+           "b": "true"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": 12,
+       "module": "instagram-business:CreateAReelPost",
+       "version": 1,
+       "parameters": {
+        "__IMTCONN__": 12466208
+       },
+       "mapper": {
+        "accountId": "17841472824109498",
+        "video_url": "{{8.body.secure_url}}",
+        "caption": "{{var.input.caption}}",
+        "share_to_feed": true,
+        "thumb_offset": 1000
+       },
+       "metadata": {
+        "restore": {
+         "expect": {
+          "accountId": {
+           "mode": "chose",
+           "label": "승주의 트렌드노트 (@seungju.trend)"
+          }
+         },
+         "parameters": {
+          "__IMTCONN__": {
+           "label": "Trendnote-instagram"
+          }
+         }
+        },
+        "designer": {
+         "x": 3300,
+         "y": -150
+        }
+       },
+       "onerror": [
+        {
+         "id": 13,
+         "module": "util:FunctionSleep",
+         "version": 1,
+         "mapper": {
+          "duration": 120
+         },
+         "metadata": {
+          "designer": {
+           "x": 3300,
+           "y": -350
+          }
+         }
+        },
+        {
+         "id": 14,
+         "module": "instagram-business:CreateAReelPost",
+         "version": 1,
+         "parameters": {
+          "__IMTCONN__": 12466208
+         },
+         "mapper": {
+          "accountId": "17841472824109498",
+          "video_url": "{{8.body.secure_url}}",
+          "caption": "{{var.input.caption}}",
+          "share_to_feed": true,
+          "thumb_offset": 1000
+         },
+         "metadata": {
+          "restore": {
+           "expect": {
+            "accountId": {
+             "mode": "chose",
+             "label": "승주의 트렌드노트 (@seungju.trend)"
+            }
+           },
+           "parameters": {
+            "__IMTCONN__": {
+             "label": "Trendnote-instagram"
+            }
+           }
+          },
+          "designer": {
+           "x": 3600,
+           "y": -350
+          }
+         }
+        },
+        {
+         "id": 15,
+         "module": "datastore:AddRecord",
+         "version": 1,
+         "parameters": {
+          "datastore": 216590
+         },
+         "mapper": {
+          "key": "{{var.input.date}}",
+          "overwrite": true,
+          "data": {
+           "step": "posted_retry",
+           "status": 1,
+           "body": "{{14.id}}",
+           "at": "{{now}}"
+          }
+         },
+         "metadata": {
+          "designer": {
+           "x": 3900,
+           "y": -350
+          }
+         }
+        }
+       ]
+      },
+      {
+       "id": 16,
+       "module": "datastore:AddRecord",
+       "version": 1,
+       "parameters": {
+        "datastore": 216590
+       },
+       "mapper": {
+        "key": "{{var.input.date}}",
+        "overwrite": true,
+        "data": {
+         "step": "posted",
+         "status": 1,
+         "body": "{{12.id}}",
+         "at": "{{now}}"
+        }
+       },
+       "metadata": {
+        "designer": {
+         "x": 3600,
+         "y": -150
+        }
+       }
+      }
+     ]
+    },
+    {
+     "flow": [
+      {
+       "id": 17,
+       "module": "datastore:AddRecord",
+       "version": 1,
+       "parameters": {
+        "datastore": 216590
+       },
+       "mapper": {
+        "key": "{{var.input.date}}_dry",
+        "overwrite": true,
+        "data": {
+         "step": "dry_run",
+         "status": 1,
+         "body": "{{8.body.secure_url}} | {{7.value}}",
+         "at": "{{now}}"
+        }
+       },
+       "metadata": {
+        "designer": {
+         "x": 3000,
+         "y": 150
+        }
+       },
+       "filter": {
+        "name": "테스트(dry_run)",
+        "conditions": [
+         [
+          {
+           "a": "{{var.input.dry_run}}",
+           "o": "boolean:equal",
+           "b": "true"
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
