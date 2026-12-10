@@ -4,8 +4,27 @@
     "category": "work",
     "topic": "업무",
     "title": "긴 보고서 3분 요약",
-    "tools": ["ChatGPT"],
+    "tools": [
+      "ChatGPT"
+    ],
     "tip": "ChatGPT에 보고서 파일을 올려 핵심 3줄·숫자표·할 일·애매한 부분을 쪽수와 함께 정리받기",
-    "sources": ["https://help.openai.com/en/articles/8555545-file-uploads", "https://chatgpt.com/pricing"]
+    "sources": [
+      "https://help.openai.com/en/articles/8555545-file-uploads",
+      "https://chatgpt.com/pricing"
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "category": "hobby",
+    "topic": "취미·일상",
+    "title": "냉장고 사진 레시피",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "냉장고 안 사진을 ChatGPT에 올려 남은 재료로 30분 저녁 메뉴 3가지와 조리 순서 받기",
+    "sources": [
+      "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+      "https://chatgpt.com/pricing"
+    ]
   }
 ]
