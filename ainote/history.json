@@ -26,5 +26,20 @@
       "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
       "https://chatgpt.com/pricing"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "category": "school",
+    "topic": "학교·공부",
+    "title": "챗GPT 공부 모드",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "챗GPT 공부 모드에 수업 노트를 올리고 답 대신 힌트·확인 문제로 개념을 단계별로 익히기",
+    "sources": [
+      "https://help.openai.com/ko-kr/articles/11780217",
+      "https://openai.com/ko-KR/index/chatgpt-study-mode/",
+      "https://www.itworld.co.kr/article/4033205/"
+    ]
   }
 ]
