@@ -41,5 +41,20 @@
       "https://openai.com/ko-KR/index/chatgpt-study-mode/",
       "https://www.itworld.co.kr/article/4033205/"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "work",
+    "topic": "업무",
+    "title": "엑셀 수식 쉽게 만들기",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "챗GPT에 열 이름과 원하는 결과를 말로 설명해 엑셀 수식(거래처별 합계 등)을 받고 직접 검증하기",
+    "sources": [
+      "https://help.openai.com/en/articles/8555545-file-uploads-faq",
+      "https://help.openai.com/ko-kr/articles/20001063",
+      "https://tilnote.io/pages/6adb3f11053520860ae6cc5e"
+    ]
   }
 ]
