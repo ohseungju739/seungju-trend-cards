@@ -56,5 +56,22 @@
       "https://help.openai.com/ko-kr/articles/20001063",
       "https://tilnote.io/pages/6adb3f11053520860ae6cc5e"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "category": "cert",
+    "topic": "자격증",
+    "title": "AI 암기 카드 만들기",
+    "tools": [
+      "Gemini Notebook"
+    ],
+    "tip": "제미나이 노트북(구 NotebookLM)에 내 노트를 올려 플래시카드를 만들고 틀린 카드만 다시 외우기",
+    "sources": [
+      "https://support.google.com/gemininotebook/answer/16958963",
+      "https://support.google.com/gemininotebook/answer/16213268",
+      "https://support.google.com/gemininotebook/answer/16215270",
+      "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+      "https://forest.watch.impress.co.jp/docs/news/2160917.html"
+    ]
   }
 ]
