@@ -1,0 +1,77 @@
+[
+  {
+    "date": "2026-12-03",
+    "category": "work",
+    "topic": "업무",
+    "title": "긴 보고서 3분 요약",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "ChatGPT에 보고서 파일을 올려 핵심 3줄·숫자표·할 일·애매한 부분을 쪽수와 함께 정리받기",
+    "sources": [
+      "https://help.openai.com/en/articles/8555545-file-uploads",
+      "https://chatgpt.com/pricing"
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "category": "hobby",
+    "topic": "취미·일상",
+    "title": "냉장고 사진 레시피",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "냉장고 안 사진을 ChatGPT에 올려 남은 재료로 30분 저녁 메뉴 3가지와 조리 순서 받기",
+    "sources": [
+      "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+      "https://chatgpt.com/pricing"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "category": "school",
+    "topic": "학교·공부",
+    "title": "챗GPT 공부 모드",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "챗GPT 공부 모드에 수업 노트를 올리고 답 대신 힌트·확인 문제로 개념을 단계별로 익히기",
+    "sources": [
+      "https://help.openai.com/ko-kr/articles/11780217",
+      "https://openai.com/ko-KR/index/chatgpt-study-mode/",
+      "https://www.itworld.co.kr/article/4033205/"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "work",
+    "topic": "업무",
+    "title": "엑셀 수식 쉽게 만들기",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "챗GPT에 열 이름과 원하는 결과를 말로 설명해 엑셀 수식(거래처별 합계 등)을 받고 직접 검증하기",
+    "sources": [
+      "https://help.openai.com/en/articles/8555545-file-uploads-faq",
+      "https://help.openai.com/ko-kr/articles/20001063",
+      "https://tilnote.io/pages/6adb3f11053520860ae6cc5e"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "category": "cert",
+    "topic": "자격증",
+    "title": "AI 암기 카드 만들기",
+    "tools": [
+      "Gemini Notebook"
+    ],
+    "tip": "제미나이 노트북(구 NotebookLM)에 내 노트를 올려 플래시카드를 만들고 틀린 카드만 다시 외우기",
+    "sources": [
+      "https://support.google.com/gemininotebook/answer/16958963",
+      "https://support.google.com/gemininotebook/answer/16213268",
+      "https://support.google.com/gemininotebook/answer/16215270",
+      "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+      "https://forest.watch.impress.co.jp/docs/news/2160917.html"
+    ]
+  }
+]
