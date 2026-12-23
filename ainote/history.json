@@ -73,5 +73,20 @@
       "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
       "https://forest.watch.impress.co.jp/docs/news/2160917.html"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "category": "hobby",
+    "topic": "취미·일상",
+    "title": "겨울 여행 일정 짜기",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "챗GPT '웹 검색'으로 날짜·인원·예산을 넣어 2박 3일 여행 일정표를 받고 출처를 열어 확인하기",
+    "sources": [
+      "https://help.openai.com/ko-kr/articles/9237897-chatgpt-search",
+      "https://kr.trip.com/guide/info/ai-travel.html",
+      "https://www.hankyung.com/article/202606047534g"
+    ]
   }
 ]
