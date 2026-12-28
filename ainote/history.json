@@ -88,5 +88,21 @@
       "https://kr.trip.com/guide/info/ai-travel.html",
       "https://www.hankyung.com/article/202606047534g"
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "category": "school",
+    "topic": "학교·공부",
+    "title": "귀로 하는 노트 복습",
+    "tools": [
+      "Gemini Notebook"
+    ],
+    "tip": "제미나이 노트북에 내 수업 노트를 올리고 AI 오디오 오버뷰로 만들어 이동하며 귀로 복습하기",
+    "sources": [
+      "https://support.google.com/gemininotebook/answer/16212820",
+      "https://support.google.com/gemininotebook/answer/16213268",
+      "https://support.google.com/gemininotebook/answer/16206563",
+      "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+    ]
   }
 ]
