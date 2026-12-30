@@ -104,5 +104,20 @@
       "https://support.google.com/gemininotebook/answer/16206563",
       "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "category": "work",
+    "topic": "업무",
+    "title": "새해 인사 메일 쓰기",
+    "tools": [
+      "ChatGPT"
+    ],
+    "tip": "챗GPT에 관계·고마웠던 일·말투를 알려 주고 거래처 새해 인사 메일 초안을 받아 어색한 문장만 고쳐 쓰기",
+    "sources": [
+      "https://help.openai.com/ko-kr/articles/20001246-working-with-writing-blocks-and-code-blocks-in-chatgpt",
+      "https://chatgpt.com/plans/free/",
+      "https://www.itworld.co.kr/article/3845609/"
+    ]
   }
 ]
